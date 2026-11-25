@@ -75,15 +75,43 @@
       if (label) el.textContent = label;
     }
   }
+  function escWho(s) {
+    return String(s == null ? "" : s).replace(/[&<>]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; });
+  }
+  function fillBatt(d) {
+    var el = document.getElementById("navBatt");
+    if (!el) return;
+    var rows = d.batteries && d.batteries.length ? d.batteries : [d];
+    var html = rows.map(function (c) {
+      var pctVal = c.battery_level != null ? c.battery_level : c.battery;
+      var rangeVal = c.est_range_mi != null ? c.est_range_mi : c.range;
+      var pct = pctVal == null || pctVal === "" ? "—" : String(pctVal) + "%";
+      var range = rangeVal != null && rangeVal !== "" ? Math.round(rangeVal) + " mi" : "";
+      var st = c.status || "";
+      var when = "";
+      if (c.updated && typeof rel === "function") when = (c.stale ? "Last seen " : "") + rel(c.updated);
+      else if (c.stale) when = "Last known";
+      var who = c.who || c.name || "";
+      if (pctVal == null && !st && rangeVal == null) return "";
+      return '<div class="nbrow"><span class="nbwho">' + escWho(who || "Battery") + '</span><span class="nbpct">' + pct + '</span><span class="nbmeta">' + [range, st, when].filter(Boolean).join(" · ") + "</span></div>";
+    }).join("");
+    el.innerHTML = html;
+    el.hidden = !html;
+  }
   function fill(d) {
     dest = d;
     var L = links(d);
     var where = d.address ? " · " + d.address : "";
-    var sub = "This sends " + carName() + " to " + (d.name || "this place") + where + ". Google Maps and Apple Maps open in this browser. They do not set the car's navigation. That happens after Send, once the request is finished.";
+    var isCar = d.battery_level != null || d.battery != null || (d.batteries && d.batteries.length);
+    var label = d.name || (isCar ? "this car" : "this place");
+    var sub = isCar
+      ? "Battery is shown next to Send to car navigation — that button still sends " + carName() + " to this car. Google Maps and Apple Maps open in this browser. They do not set the car's navigation."
+      : "This sends " + carName() + " to " + label + where + ". Google Maps and Apple Maps open in this browser. They do not set the car's navigation. That happens after Send, once the request is finished.";
     var title = document.getElementById("navTitle");
     var p = document.getElementById("navSub");
-    if (title) title.textContent = d.name || "Send to the car";
+    if (title) title.textContent = isCar ? ("Navigate to " + label) : (d.name || "Send to the car");
     if (p) p.textContent = sub;
+    fillBatt(d);
     var g = ["navGoogle", "rnavG"], a = ["navApple", "rnavA"], i;
     for (i = 0; i < g.length; i++) {
       var ge = document.getElementById(g[i]);

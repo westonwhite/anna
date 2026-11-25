@@ -11,11 +11,11 @@
 <style>
 :root{--bg:#07060d;--p:#110d1c;--p2:#181227;--line:#2b2045;--fg:#efeaf8;--mut:#9a8fb3;--acc:#b47cff;--acc2:#e9a8ff;--good:#3ddc97;--bad:#ff6b6b;--r:14px}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-y:auto}
 body{background:radial-gradient(900px 400px at 85% -10%,rgba(180,124,255,.16),transparent 60%),var(--bg)}
 button{font-family:inherit}
 svg.i{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.app{display:flex;flex-direction:column;gap:8px;padding:8px;height:100vh}
+.app{display:flex;flex-direction:column;gap:8px;padding:8px;height:100vh;overflow-y:auto}
 #nbar{flex:none;display:flex;align-items:stretch;height:36px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--p)}
 #nbar .nlbl{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);background:var(--p2);border-right:1px solid var(--line);white-space:nowrap}
 #nbar .nlbl b{color:var(--bad);letter-spacing:0;font-size:12px}
@@ -162,7 +162,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 @media (max-width:820px){#rqb{height:62px}#rqb p{font-size:12.5px}}
 @media (max-width:520px){#rqb{height:58px}}
 .cm{flex:1 1 0;min-height:120px}.cm .cb{position:relative;padding:0}
-#cmap{position:absolute;inset:0;z-index:0;background:#0e0b18}#cmap .leaflet-tile-pane{filter:sepia(.3) hue-rotate(215deg) saturate(1.5) brightness(.9)}
+#cmap{position:absolute;inset:0;z-index:0;background:#0e0b18}
 #cmap .leaflet-control-attribution{background:rgba(7,6,13,.6);color:#6f6589;font-size:9px;line-height:1.3;padding:0 5px}#cmap .leaflet-control-attribution a{color:#8a7fa8}
 #cmmsg{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px;font-size:15px;color:#e6dcf7;background:rgba(7,6,13,.55)}#cmmsg[hidden]{display:none}#cmmsg .btn{min-height:44px}
 .cmpin{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% + 7px));display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap;pointer-events:none}
@@ -184,7 +184,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 /* Half-width + short screens (e.g. the car browser): keep Things to do at >=4 rows by compacting the drive + My car cards to one line each. */
 @media (max-width:820px) and (max-height:640px){#eta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#eta .sub{display:none}#eta .btns{margin:0 0 0 auto}#eta .big b,#eta .big b[style]{font-size:28px!important}#eta .big span{font-size:14px}#car .kv{display:none}#car .big b{font-size:28px}#car .big b span{font-size:18px!important}#car>.muted{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}main{--tmin:262px}.drive .ch,.car .ch{padding:4px 10px}.drive .cb,.car .cb{padding:4px 10px}.drive,.car{flex:0 1 auto}.btn{min-height:32px;font-size:14px;padding:0 12px}#eta .big b,#eta .big b[style],#car .big b{font-size:26px!important}.tabs button{height:28px}.tlist{--evh:38px}#eta .big:has(b[style]){display:none}#eta .btns{flex-wrap:nowrap;gap:6px}#eta .btns .btn{padding:0 10px}}
 @media (min-width:821px) and (max-height:600px){#car .kv div:nth-child(n+4){display:none}#eta .sub.muted{display:none}#eta .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm{min-height:100px}}
-@media (max-width:520px){main{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:none}main>*{grid-area:auto!important}.app{height:auto}.tbody{flex:none;height:360px}.c3 .ac{flex:none;min-height:300px}.c3 .cm{height:220px}}
+@media (max-width:520px){main{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:none}main>*{grid-area:auto!important}.app{height:auto}#sitesbar{display:none}.tbody{flex:none;height:360px}.c3 .ac{flex:none;min-height:300px}.c3 .cm,#carsmap{height:260px;min-height:260px}header{flex-wrap:wrap}}
 /* Full Tesla browser: give the map column more room and trim Things to do. ACOTAR stays in the right column. */
 @media (min-width:1201px){
   main{grid-template-columns:minmax(0,1.42fr) minmax(260px,0.7fr) minmax(0,0.96fr)}
@@ -192,13 +192,14 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
   .drive,.car{flex:0 0 auto}
   .c3 .ac{padding-bottom:48px}
 }
-/* Wide but short (e.g. 1280x720): let the map shrink so Drive / My car buttons are not clipped. */
+/* Wide but short (e.g. 1280x720): keep a usable map; the page can scroll if Drive / My car need room. */
 @media (min-width:1201px) and (max-height:900px){
-  .cm,#carsmap{min-height:0}
+  .cm,#carsmap{min-height:260px}
+  #sitesbar{display:none}
 }
 /* Split screen: the browser is about the right half of the 1920x1200 display (and any window up to 1200px).
    The map fills the left side. Things to do is the narrower column but stays tall. ACOTAR keeps a real card. */
-@media (max-width:1200px){
+@media (min-width:521px) and (max-width:1200px){
   main{grid-template-columns:minmax(0,1.45fr) minmax(230px,0.72fr);grid-template-rows:minmax(0,1fr) minmax(200px,0.42fr);grid-template-areas:"cars todo" "cars side"}
   main>.col:first-child{grid-area:cars}
   .todo{grid-area:todo;min-height:0}
@@ -228,6 +229,67 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 #rnav[hidden]{display:none!important}
 #rnavState{margin:8px 0 0;font-weight:800;color:#e9a8ff}
 #rnavState.sent{color:#3ddc97;font-size:20px}
+
+.hbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(180,124,255,.12);color:var(--fg);font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;font-family:inherit}
+.hbtn:hover,.hbtn:focus{border-color:var(--acc);color:var(--acc2)}
+#sitesbar{flex:none;display:flex;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:0 2px 2px;scrollbar-width:none}
+#sitesbar::-webkit-scrollbar{display:none}
+#carsbtn{border-color:var(--acc);background:rgba(180,124,255,.2);color:var(--acc2)}
+.cmrdr{margin-left:8px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--p2);color:var(--mut);font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+.cmrdr.on{border-color:var(--acc);color:var(--acc2);background:rgba(180,124,255,.2)}
+.cm .cb{position:relative}
+#cmtiles{display:flex;gap:8px;padding:20px 10px 10px;flex:none;position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(transparent,rgba(7,6,13,.9) 28%)}
+#cmtiles[hidden]{display:none!important}
+.cmtile{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--p2);color:var(--fg);cursor:pointer;font-family:inherit;text-align:left}
+.cmtile .nm{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.cmtile .big{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.cmtile .sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cmtile .bar{display:block;width:100%;height:6px;border-radius:3px;background:#221a36;overflow:hidden;margin-top:4px}
+.cmtile .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.cmtile.w .big{color:#8ec5ff}.cmtile.w .bar i{background:linear-gradient(90deg,#3a7bd5,#8ec5ff)}
+.cmflash{outline:2px solid var(--acc);box-shadow:0 0 0 6px rgba(180,124,255,.28)}
+
+.cm-mapctl{position:absolute;top:10px;right:10px;z-index:1000;display:flex;flex-direction:column;gap:6px}
+.cm-mapctl button{min-height:44px}
+.navbox [hidden]{display:none!important}
+.navactions{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.navactions #navBatt{flex:1 1 180px;margin:0;justify-content:center}
+.navactions #navSend{flex:1.3 1 220px;margin-top:0}
+@media (max-width:520px){.navactions{flex-direction:column}}
+#navBatt{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--p2)}
+#navBatt[hidden]{display:none!important}
+.nbrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.nbwho{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);font-weight:700}
+.nbpct{font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.nbmeta{font-size:15px;color:#cfc6e3}
+#sitespage{position:fixed;inset:0;z-index:70;background:#07060d;display:flex;flex-direction:column;padding:14px 16px 18px}
+#sitespage[hidden]{display:none!important}
+#sitespage .tdtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:4px 0 8px}
+#sitespage h2{margin:0;font-size:32px;font-weight:800}
+.sitesbody{flex:1;min-height:0;display:flex;gap:12px;margin-top:8px}
+#sitesgrid{flex:1;min-width:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:minmax(108px,auto);gap:12px;align-content:start}
+.stile{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:108px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--p);color:var(--fg);text-decoration:none}
+.stile .sg{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc2);font-weight:700}
+.stile .sn{font-size:22px;font-weight:800}
+.stile .ss{font-size:13px;color:var(--mut)}
+.stile:hover,.stile:focus-visible{border-color:var(--acc);box-shadow:0 0 16px rgba(180,124,255,.28);outline:none}
+.sitespg{flex:none;width:72px;display:flex;flex-direction:column;gap:8px}
+.sitespg button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;border:1px solid var(--acc);background:rgba(180,124,255,.16);color:var(--acc2);cursor:pointer;font-family:inherit;font-weight:800;font-size:13px}
+.sitespg button svg.i{width:28px;height:28px;stroke-width:2.6}
+.sitespg button:disabled{border-color:var(--line);background:var(--p2);color:#4a3d66;cursor:default}
+#sitespn{flex:none;text-align:center;font-weight:800;color:var(--mut);padding:6px 0}
+@media (max-width:900px){.phbtn{display:none}#carsbtn,.hbtn#sitesopen{display:inline-flex}#date{font-size:11.5px}#sitesbar .hbtn{height:38px;padding:0 10px;font-size:13px}}
+@media (max-height:700px){#sitesbar{gap:6px}.hbtn,#carsbtn{height:38px;padding:0 10px;font-size:13px}.cmtile .big{font-size:22px}#cmtiles{padding:6px 8px 8px}}
+@media (max-width:820px) and (max-height:640px){#sitesbar{display:none}.cmtile .sub,.cmtile .bar{display:none}.cmtile{flex-direction:row;align-items:baseline;gap:8px;padding:4px 8px}.cmtile .big{font-size:18px}}
+
+.navbox a.btn[hidden],#navDetails[hidden]{display:none!important}
+@media (max-height:760px), (max-width:520px){#sitesbar{display:none!important}}
+@media (max-width:520px){
+  html,body{height:auto;min-height:100%}
+  .app{height:auto;min-height:100vh;overflow:visible}
+  main{display:flex;flex-direction:column;height:auto}
+  #carsmap,.c3 .cm{height:280px;min-height:280px;flex:none}
+}
 </style>
 </head>
 <body>
@@ -236,17 +298,21 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
   <header>
     <div class="brand"><i></i><div>Anna<small>Caroline's whip</small></div></div>
     <button class="phbtn" id="phopen" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Photos</button>
+    <button type="button" class="hbtn" id="carsbtn">Where are the cars</button>
+    <button type="button" class="hbtn" id="sitesopen">Sites</button>
     <div class="clock"><div id="time">--:--</div><div id="date"></div></div>
     <div id="wx"><div class="t">--°</div><div class="c">Tarpon Springs</div></div>
   </header>
+  <div id="sitesbar" aria-label="Hub links"></div>
   <main>
     <div class="col" id="c1">
       <section class="card drive"><div class="ch"><span id="etat">Drive home</span><span class="src" id="etasrc">1474 Lakeview Dr</span></div>
         <div class="cb" id="eta"><div class="muted">Loading…</div></div></section>
       <section class="card car"><div class="ch">My car<span class="src" id="carsrc">Caroline's whip</span></div>
         <div class="cb" id="car"><div class="muted">Loading…</div></div></section>
-      <section class="card cm" id="carsmap"><div class="ch">Where are the cars<span class="src" id="cmsrc"></span></div>
-        <div class="cb"><div id="cmap"></div><div id="cmmsg">Loading…</div></div></section>
+      <section class="card cm" id="carsmap"><div class="ch">Where are the cars<button type="button" class="cmrdr on" id="cmradar" aria-pressed="true" aria-label="Toggle weather radar">Radar</button><span class="src" id="cmsrc"></span></div>
+        <div class="cb"><div id="cmap"></div><div id="cmmsg">Loading…</div></div>
+        <div id="cmtiles" hidden></div></section>
     </div>
     <section class="card todo"><div id="memoInbox"></div><div class="ch">Things to do<span class="src" id="todosrc">Tampa Bay · Tarpon Springs</span><button type="button" class="ideachip" id="tideas" hidden>Ideas</button></div>
       <div class="cb"><div class="tabs" id="todotabs"><button type="button" data-k="All" class="on">All</button><button type="button" data-k="Dog">Dog</button><button type="button" data-k="Aviation">Fly</button><button type="button" data-k="Boating">Boat</button><button type="button" data-k="Fun">Fun</button></div>
@@ -293,11 +359,20 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 </div>
 <div id="photos" hidden><div id="phstage"><img id="phA" alt=""><img id="phB" alt=""><div id="phmsg"></div>
   <div class="phbar"><span id="phn"></span><button id="phpp" type="button" aria-label="Pause"></button><button id="phx" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div></div></div>
+<div id="sitespage" hidden>
+  <div class="tdtop"><h2>Sites</h2><button class="rclose" id="sitesx" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>
+  <div class="sitesbody"><div id="sitesgrid"></div>
+    <div class="sitespg"><button type="button" id="sitesup" aria-label="Previous page"><svg class="i" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>Prev</button><span id="sitespn"></span><button type="button" id="sitesdn" aria-label="Next page">Next<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  </div>
+</div>
 <div id="navbox" hidden>
   <div class="navbox" role="dialog" aria-modal="true" aria-labelledby="navTitle">
     <h2 id="navTitle">Send to the car</h2>
     <p id="navSub"></p>
-    <button type="button" class="btn" id="navSend">Send to car navigation</button>
+    <div class="navactions">
+      <div id="navBatt" hidden></div>
+      <button type="button" class="btn" id="navSend">Send to car navigation</button>
+    </div>
     <a class="btn ghost" id="navGoogle" target="_blank" rel="noopener">Google Maps</a>
     <a class="btn ghost" id="navApple" target="_blank" rel="noopener">Apple Maps</a>
     <a class="btn ghost" id="navDetails" hidden target="_blank" rel="noopener">Event page</a>
@@ -305,9 +380,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
     <button type="button" class="btn ghost" id="navClose">Close</button>
   </div>
 </div>
-<script src="core.js"></script><script src="news.js"></script><script src="picks.js?v=20261106"></script><script src="todo.js?v=20261106"></script><script src="acotar.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="car.js"></script><script src="cars.js?v=20261103"></script><script src="photos.js?v=20261031"></script><script src="requests.js?v=20261031"></script><script src="app.js?v=20261103"></script>
+<script src="core.js"></script><script src="news.js"></script><script src="picks.js?v=20261106"></script><script src="todo.js?v=20261106"></script><script src="acotar.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="car.js"></script><script src="cars.js?v=20261125"></script><script src="photos.js?v=20261031"></script><script src="requests.js?v=20261031"></script><script src="app.js?v=20261103"></script>
 <script src="ask-config.js"></script>
 <script src="suggest.js" data-requester="anna" data-page="Anna · Caroline's whip" data-car="Caroline's whip"></script>
-<script src="nav.js"></script>
+<script src="nav.js?v=20261125"></script>
+<script src="sites.js?v=20261125"></script>
 </body>
 </html>
