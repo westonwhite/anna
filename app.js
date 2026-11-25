@@ -1,5 +1,5 @@
 // Pairing form + startup timers. The pairing code is exchanged with the Worker; the result is stored only in this browser.
-function pairShow(on){$('pairbox').hidden=!on;if(on){$('pairmsg').className='';$('pairmsg').textContent='Enter the 6-digit code (valid 10 min, works once).';setTimeout(function(){$('paircode').focus();},50);}}
+function pairShow(on){$('pairbox').hidden=!on;if(on){$('pairmsg').className='';$('pairmsg').textContent='Ask Weston for a 6-digit code. You only do this once — it is not an API key.';setTimeout(function(){$('paircode').focus();},50);}}
 $('pairx').onclick=function(){pairShow(false);};
 $('paircode').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);});
 $('pairform').addEventListener('submit',function(ev){ev.preventDefault();var code=$('paircode').value.replace(/\D/g,''),m=$('pairmsg');

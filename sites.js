@@ -98,4 +98,13 @@
   var radar = document.getElementById('cmradar');
   if (radar) radar.addEventListener('click', function () { if (window.cmRadarToggle) cmRadarToggle(); });
   addEventListener('resize', function () { if (document.getElementById('sitespage') && !document.getElementById('sitespage').hidden) render(); });
+
+  function parkAsk() {
+    var btn = document.getElementById('askOpen');
+    var slot = document.getElementById('askslot');
+    if (btn && slot && btn.parentNode !== slot) slot.appendChild(btn);
+  }
+  parkAsk();
+  if (window.MutationObserver) new MutationObserver(parkAsk).observe(document.body, { childList: true, subtree: true });
+
 })();

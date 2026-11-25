@@ -292,6 +292,27 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
   main{display:flex;flex-direction:column;height:auto}
   #carsmap,.c3 .cm{height:280px;min-height:280px;flex:none}
 }
+
+#cmap{touch-action:none}
+#carsmap:has(#cmtiles:not([hidden])) #cmap{bottom:86px}
+.car-photo-icon{background:none!important;border:none!important}
+.cmpin.cmcar{transform:translate(-50%,-50%);gap:6px;pointer-events:auto;cursor:pointer}
+.cmpin.cmcar.dn{flex-direction:column-reverse;transform:translate(-50%,-50%)}
+.cmphotos{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+.cmphoto,.leaflet-container img.cmphoto{width:72px!important;height:auto!important;max-width:72px!important;display:block;pointer-events:none}
+.cmphotos.both .cmphoto,.leaflet-container .cmphotos.both img.cmphoto{width:56px!important;max-width:56px!important}
+.cmpin.cmcar .cmlbl{position:relative;margin:0}
+.cm-zoom{position:absolute;top:10px;left:10px;z-index:1000;display:flex;flex-direction:column;gap:6px}
+.cm-zoom button{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:rgba(17,13,28,.92);color:var(--fg);font:800 26px/1 inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.cm-zoom button:hover,.cm-zoom button:focus-visible{border-color:var(--acc);outline:none}
+#cmRecenter{font-size:22px}
+header #askslot{display:contents}
+header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--acc);background:rgba(180,124,255,.14);color:var(--acc2);font-weight:800;font-size:15px;flex:none;box-shadow:none}
+@media (max-width:900px){header #askOpen{height:38px;padding:0 10px;font-size:13px}}
+@media (max-width:560px){.cmphoto,.leaflet-container img.cmphoto{width:64px!important;max-width:64px!important}.cm-zoom button{width:46px;height:46px;font-size:22px}}
+.cmtile{flex-direction:row;align-items:center;gap:10px}
+.cmtile-car{width:56px;height:auto;flex:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+.cmtile-txt{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 </style>
 </head>
 <body>
@@ -302,6 +323,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
     <button class="phbtn" id="phopen" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Photos</button>
     <button type="button" class="hbtn" id="carsbtn">Where are the cars</button>
     <button type="button" class="hbtn" id="sitesopen">Sites</button>
+    <span id="askslot"></span>
     <div class="clock"><div id="time">--:--</div><div id="date"></div></div>
     <div id="wx"><div class="t">--°</div><div class="c">Tarpon Springs</div></div>
   </header>
@@ -348,12 +370,12 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 </div></div>
 
 <div id="pairbox" hidden>
-  <div class="pt">Pair this screen<button class="px" type="button" aria-label="Close" id="pairx">×</button></div>
+  <div class="pt">Pair this screen once<button class="px" type="button" aria-label="Close" id="pairx">×</button></div>
   <form id="pairform" autocomplete="off">
     <input id="paircode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="6-digit pairing code">
     <button class="btn" type="submit" id="pairgo">Pair</button>
   </form>
-  <div id="pairmsg">Enter the 6-digit code (valid 10 min, works once).</div>
+  <div id="pairmsg">Ask Weston for a 6-digit code. You only do this once — it is not an API key.</div>
 </div>
 <div id="tdo" hidden>
   <div class="tdtop"><h2>Things to do</h2><div class="tabs" id="tdtabs"><button type="button" data-k="All">All</button><button type="button" data-k="Dog">Dog</button><button type="button" data-k="Aviation">Fly</button><button type="button" data-k="Boating">Boat</button><button type="button" data-k="Fun">Fun</button><button type="button" data-k="Ideas">Ideas</button></div><button class="rclose" id="tdx" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>
@@ -382,10 +404,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
     <button type="button" class="btn ghost" id="navClose">Close</button>
   </div>
 </div>
-<script src="core.js"></script><script src="news.js"></script><script src="picks.js?v=20261106"></script><script src="todo.js?v=20261106"></script><script src="acotar.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="car.js"></script><script src="cars.js?v=20261125"></script><script src="photos.js?v=20261031"></script><script src="requests.js?v=20261031"></script><script src="app.js?v=20261103"></script>
+<script src="core.js?v=20261125c"></script><script src="news.js"></script><script src="picks.js?v=20261106"></script><script src="todo.js?v=20261106"></script><script src="acotar.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="car.js?v=20261125c"></script><script src="cars.js?v=20261125c"></script><script src="photos.js?v=20261031"></script><script src="requests.js?v=20261031"></script><script src="app.js?v=20261125c"></script>
 <script src="ask-config.js"></script>
 <script src="suggest.js" data-requester="anna" data-page="Anna · Caroline's whip" data-car="Caroline's whip"></script>
-<script src="nav.js?v=20261125"></script>
-<script src="sites.js?v=20261125"></script>
+<script src="nav.js?v=20261125c"></script>
+<script src="sites.js?v=20261125c"></script>
 </body>
 </html>

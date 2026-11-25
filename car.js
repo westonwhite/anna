@@ -1,5 +1,5 @@
 // Car card + drive time for car 1492 ("Caroline's whip"). Weekday mornings before 9 it's the drive to Tampa General; otherwise home.
-var PAIR_BTN='<button class="btn ghost" type="button" onclick="pairShow(true)">Pair this screen</button>';
+var PAIR_BTN='<button class="btn ghost" type="button" onclick="pairShow(true)">Enter 6-digit code</button>';
 var TGH='Tampa General Hospital, 1 Tampa General Cir, Tampa, FL 33606';
 function dest(){var d=new Date(),w=d.getDay();return (w>=1&&w<=5&&d.getHours()<9)?
  {k:'tgh',title:'Drive to TGH',to:'1 Tampa General Cir',word:'to TGH',there:'The car is at Tampa General.',url:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(TGH)+'&travelmode=driving',btn:'Directions to TGH'}:
@@ -7,7 +7,7 @@ function dest(){var d=new Date(),w=d.getDay();return (w>=1&&w<=5&&d.getHours()<9
 function DIRB(){var D=dest();return '<a class="btn" href="'+D.url+'" target="_blank" rel="noopener">'+D.btn+'</a>';}
 function etaHead(){var D=dest();$('etat').textContent=D.title;$('etasrc').textContent=D.to;return D;}
 function unpaired(){
- $('eta').innerHTML='<div class="big"><b style="font-size:30px">Live drive time</b></div><div class="sub">Pair this screen once to see live minutes from wherever the car is.</div><div class="btns">'+DIRB()+PAIR_BTN+'</div>';
+ $('eta').innerHTML='<div class="big"><b style="font-size:30px">Live drive time</b></div><div class="sub">Ask Weston for a 6-digit code. You enter it once on this screen — it is not an API key.</div><div class="btns">'+DIRB()+PAIR_BTN+'</div>';
  $('car').innerHTML='<div class="muted">Battery, range, locks and cabin temperature for Caroline\'s whip show here after pairing.</div><div class="btns">'+PAIR_BTN+'</div>';}
 function carState(c){if(c.charging_state==='Charging')return 'Charging';if(c.shift_state&&c.shift_state!=='P')return 'Driving';if(c.state==='asleep')return 'Asleep';if(c.state==='offline')return 'Offline';return 'Parked';}
 function car(){if(!key()){unpaired();return Promise.resolve(null);}

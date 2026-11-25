@@ -11,6 +11,19 @@ function hm(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-dig
 function rel(iso){if(!iso)return '';var m=Math.round((Date.now()-Date.parse(iso))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 function vis(){return !document.hidden;}
 
+/* One-time pairing from a #k= link (same idea as Smith Robotaxi HQ).
+   The value is stored only in this browser and the hash is removed immediately.
+   No key is ever written into a file. */
+(function(){
+  try{
+    var raw=(location.hash||'').replace(/^#/,''), h=new URLSearchParams(raw);
+    if(!h.has('k')&&!h.has('unpair'))return;
+    if(h.has('unpair')){try{localStorage.removeItem(WK_KEY);}catch(e){}}
+    else if(h.has('k')&&h.get('k')){try{localStorage.setItem(WK_KEY,h.get('k'));}catch(e){}}
+    history.replaceState(null,'',location.pathname+location.search);
+  }catch(e){}
+})();
+
 function tick(){var d=new Date();$('time').textContent=hm(d).replace(/\s?[AP]M$/,'');
  $('date').innerHTML=d.toLocaleDateString('en-US',{weekday:'long'})+'<br>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+(d.getHours()<12?'AM':'PM');}
 
