@@ -35,6 +35,7 @@
   function per() {
     var w = innerWidth, h = innerHeight;
     if (w <= 520) return 6;
+    if (w >= 1600 && h >= 1000) return LINKS.length;
     if (h <= 700) return 8;
     return 12;
   }
@@ -54,6 +55,8 @@
     var up = document.getElementById('sitesup'), dn = document.getElementById('sitesdn');
     if (up) up.disabled = page <= 0;
     if (dn) dn.disabled = page >= pmax - 1;
+    var pg = document.querySelector('#sitespage .sitespg');
+    if (pg) pg.hidden = pmax <= 1;
   }
   function show(on) {
     var el = document.getElementById('sitespage');
