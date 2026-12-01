@@ -7,6 +7,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function key(){try{return localStorage.getItem(WK_KEY)||'';}catch(e){return '';}}
 function api(p){return fetch(WORKER+p,{headers:key()?{'X-Access-Key':key()}:{},cache:'no-store'}).then(function(r){
  if(r.status===401){try{localStorage.removeItem(WK_KEY);}catch(e){}}if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+function apiPost(p,body,signal){var headers={'Content-Type':'application/json'};if(key())headers['X-Access-Key']=key();
+ var opt={method:'POST',headers:headers,body:JSON.stringify(body==null?{}:body),cache:'no-store'};if(signal)opt.signal=signal;
+ return fetch(WORKER+p,opt).then(function(r){
+  if(r.status===401){try{localStorage.removeItem(WK_KEY);}catch(e){}}
+  return r.json().catch(function(){return {};}).then(function(j){j.ok=!!(r.ok&&j.ok);j.status=r.status;return j;});});}
 function hm(d){return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
 function rel(iso){if(!iso)return '';var m=Math.round((Date.now()-Date.parse(iso))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 function vis(){return !document.hidden;}
