@@ -233,6 +233,19 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 
 .hbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(180,124,255,.12);color:var(--fg);font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;font-family:inherit}
 .hbtn:hover,.hbtn:focus{border-color:var(--acc);color:var(--acc2)}
+#home{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(90deg,rgba(180,124,255,.18),var(--p) 48%)}
+#home .hmrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#home .hml{flex:none;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc2)}
+#home button.hbtn{height:48px;padding:0 14px;font-size:16px;font-weight:800;border-color:var(--acc);background:rgba(180,124,255,.18);color:var(--fg);touch-action:manipulation}
+#home button.hbtn:hover,#home button.hbtn:focus{color:var(--acc2)}
+#home button.hbtn:disabled{opacity:.4;border-color:var(--line);background:rgba(180,124,255,.08);color:var(--mut);cursor:default}
+#home button.hbtn:disabled:hover,#home button.hbtn:disabled:focus{border-color:var(--line);color:var(--mut)}
+#home button.hbtn.ok{border-color:var(--good);color:var(--good)}
+#home button.hbtn.bad{border-color:var(--bad);color:var(--bad)}
+#homepair{background:var(--acc);color:#16072b}
+#homepair:hover,#homepair:focus{color:#16072b}
+#homepair[hidden]{display:none!important}
+@media (max-height:700px){#home{padding:6px 8px;gap:4px}#home button.hbtn{height:44px;font-size:15px;padding:0 12px}}
 #sitesbar{flex:none;display:flex;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:0 2px 2px;scrollbar-width:none}
 #sitesbar::-webkit-scrollbar{display:none}
 #carsbtn{border-color:var(--acc);background:rgba(180,124,255,.2);color:var(--acc2)}
@@ -327,6 +340,26 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
     <div class="clock"><div id="time">--:--</div><div id="date"></div></div>
     <div id="wx"><div class="t">--°</div><div class="c">Tarpon Springs</div></div>
   </header>
+  <div id="home" aria-label="Home controls">
+    <div class="hmrow">
+      <span class="hml">House</span>
+      <button type="button" class="hbtn" data-script="grok_bedtime" disabled>Bedtime</button>
+      <button type="button" class="hbtn" data-script="grok_leaving_home" disabled>Leaving home</button>
+      <button type="button" class="hbtn" data-script="grok_garage_close" disabled>Close garage</button>
+      <button type="button" class="hbtn" data-script="grok_garage_alerts_silence" disabled>Silence garage alerts</button>
+      <button type="button" class="hbtn" data-script="grok_garage_alerts_resume" disabled>Resume alerts</button>
+    </div>
+    <div class="hmrow">
+      <span class="hml">Caroline's whip</span>
+      <button type="button" class="hbtn" data-script="grok_carolines_whip_precondition" disabled>Precondition</button>
+      <button type="button" class="hbtn" data-script="grok_carolines_whip_climate_off" disabled>Climate off</button>
+      <button type="button" class="hbtn" data-script="grok_carolines_whip_vent_windows" disabled>Vent windows</button>
+      <button type="button" class="hbtn" data-script="grok_carolines_whip_close_windows" disabled>Close windows</button>
+      <button type="button" class="hbtn" data-script="grok_carolines_whip_sentry_on" disabled>Sentry on</button>
+      <button type="button" class="hbtn" data-script="grok_carolines_whip_sentry_off" disabled>Sentry off</button>
+      <button type="button" class="hbtn" id="homepair">Enter the PIN</button>
+    </div>
+  </div>
   <div id="sitesbar" aria-label="Hub links"></div>
   <main>
     <div class="col" id="c1">
@@ -404,7 +437,7 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
     <button type="button" class="btn ghost" id="navClose">Close</button>
   </div>
 </div>
-<script src="core.js?v=20261125c"></script><script src="news.js"></script><script src="picks.js?v=20261106"></script><script src="todo.js?v=20261106"></script><script src="acotar.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="car.js?v=20261125c"></script><script src="cars.js?v=20261125c"></script><script src="photos.js?v=20261031"></script><script src="requests.js?v=20261031"></script><script src="app.js?v=20261125c"></script>
+<script src="core.js?v=20261201"></script><script src="news.js"></script><script src="picks.js?v=20261106"></script><script src="todo.js?v=20261106"></script><script src="acotar.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="car.js?v=20261125c"></script><script src="cars.js?v=20261125c"></script><script src="photos.js?v=20261031"></script><script src="requests.js?v=20261031"></script><script src="app.js?v=20261201"></script>
 <script src="ask-config.js"></script>
 <script src="suggest.js" data-requester="anna" data-page="Anna · Caroline's whip" data-car="Caroline's whip"></script>
 <script src="nav.js?v=20261125c"></script>
