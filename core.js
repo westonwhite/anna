@@ -1,4 +1,4 @@
-// Shared helpers, clock and weather. No key lives in any file: the Worker key is saved in this browser only after redeeming a one-time 6-digit code.
+// Shared helpers, clock and weather. No key lives in any file: the Worker key is saved in this browser only after redeeming the 4-digit pairing PIN.
 var WORKER='https://tesla-fleet.smithfleet.workers.dev', WK_KEY='tesla_worker_key', CAR='1492';
 var HOME='1474 Lakeview Dr, Tarpon Springs, FL 34689';
 var NAV_HOME='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOME)+'&travelmode=driving';
