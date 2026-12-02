@@ -10,6 +10,7 @@
     {g:'Hub', n:'Comanche', s:'N7236P page', h:CD+'comanche.html'},
     {g:'Hub', n:'Video', s:'Tesla Video Player', h:'https://is.gd/westv'},
     {g:'Hub', n:'X', s:'Recent posts', h:CD+'x.html'},
+    {g:'Hub', n:'Deal finds', s:'Deal Hunter · newest first', h:CD+'deals.html'},
     {g:'Hub', n:'Fleet HQ', s:'Smith Robotaxi HQ', h:'https://westonwhite.github.io/smith-fleet-hq/'},
     {g:'Aviation', n:'Flight Brief', s:'VFR briefing', h:'https://westonwhite.github.io/flight-brief/'},
     {g:'Aviation', n:'SkyVector', s:'Sectional charts', h:'https://skyvector.com/?chart=301'},

@@ -330,6 +330,7 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
 #home .hbtn.bad{border-color:var(--bad);color:var(--bad);background:rgba(255,107,107,.12);opacity:1}
 #home #homepair{align-self:flex-start;flex:none;height:44px;min-height:44px;padding:0 16px;border-color:var(--acc);color:var(--acc2);white-space:nowrap}
 #home #homepair[hidden]{display:none!important}
+#home a.hlink{flex:0 1 auto;min-width:auto;min-height:44px;padding:8px 14px;font-size:15px;white-space:nowrap}
 @media (max-width:820px){#home{padding:6px;gap:5px}#home .hrow{flex-wrap:wrap}#home .hl{width:100%}#home .hbtn{flex:1 1 7.5rem;height:auto;min-height:60px;font-size:15px;white-space:normal}}
 #gbar,#gbar.card{flex:none;display:flex;flex-direction:row;align-items:stretch;gap:10px;padding:8px 12px;margin:0;width:100%;box-sizing:border-box;z-index:5}
 #gbar .gstat{flex:1 1 40%;min-width:160px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--p2)}
@@ -415,6 +416,12 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
         <button type="button" class="hbtn" data-script="grok_miracle_whip_sentry_on" disabled>Sentry on</button>
         <button type="button" class="hbtn" data-script="grok_miracle_whip_sentry_off" disabled>Sentry off</button>
         <button type="button" class="hbtn" data-script="grok_miracle_whip_lock" disabled>Lock</button>
+      </div>
+    </div>
+    <div class="hrow">
+      <span class="hl">Links</span>
+      <div class="hbtns">
+        <a class="hbtn hlink" href="https://westonwhite.github.io/car-dash/deals.html">Deal finds</a>
       </div>
     </div>
     <button type="button" class="hbtn" id="homepair">Enter the PIN to use these</button>
@@ -504,6 +511,6 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
 <script>window.FAMCAL={worker:function(){return WORKER},key:function(){return key()},cls:'calbtn',mount:function(b){var c=document.getElementById('c1');if(c)c.insertBefore(b,c.firstChild);}};</script>
 <script src="famcal.js?v=20261202f"></script>
 <script src="nav.js?v=20261125c"></script>
-<script src="sites.js?v=20261125c"></script>
+<script src="sites.js?v=20261202a"></script>
 </body>
 </html>
