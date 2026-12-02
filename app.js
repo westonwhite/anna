@@ -24,18 +24,20 @@ document.addEventListener('visibilitychange',function(){if(vis()){carAndEta();ca
 
 function syncHome(){
  var on=!!key(),root=$('home');if(!root)return;
- var btns=root.querySelectorAll('button[data-script]');
+ var btns=root.querySelectorAll('button[data-script],button[data-do]');
  for(var i=0;i<btns.length;i++){var b=btns[i];if(b.getAttribute('data-busy')==='1')continue;b.disabled=!on;if(on)b.removeAttribute('title');else b.title='Enter the PIN to use this';}
  var p=$('homepair');if(p)p.hidden=on;
 }
 function runHome(btn){
  if(!key()){pairShow(true);return;}
  if(btn.getAttribute('data-busy')==='1')return;
- var script=btn.getAttribute('data-script'),lbl=btn.getAttribute('data-lbl')||btn.textContent;
- btn.setAttribute('data-lbl',lbl);btn.setAttribute('data-busy','1');btn.disabled=true;
+ var script=btn.getAttribute('data-script'),act=btn.getAttribute('data-do'),lbl=btn.getAttribute('data-lbl')||btn.textContent;
+ btn.setAttribute('data-lbl',lbl);
+ if(btn.getAttribute('data-confirm')&&btn.getAttribute('data-armed')!=='1'){btn.setAttribute('data-armed','1');btn.classList.add('arm');btn.textContent='Tap again to open';setTimeout(function(){if(btn.getAttribute('data-armed')==='1'&&btn.getAttribute('data-busy')!=='1'){btn.removeAttribute('data-armed');btn.classList.remove('arm');btn.textContent=lbl;}},4000);return;}
+ btn.removeAttribute('data-armed');btn.classList.remove('arm');btn.setAttribute('data-busy','1');btn.disabled=true;
  btn.classList.remove('ok','bad');btn.textContent='…';
  var ac=typeof AbortController!=='undefined'?new AbortController():null,timer=setTimeout(function(){if(ac)ac.abort();},12000);
- apiPost('/ha-script',{script:script},ac&&ac.signal).then(function(j){
+ (act?apiPost('/ha-do',{action:act},ac&&ac.signal):apiPost('/ha-script',{script:script},ac&&ac.signal)).then(function(j){
   btn.classList.add(j.ok?'ok':'bad');btn.textContent=j.ok?'OK':'Fail';
   if(j.status===401){pairShow(true);syncHome();}
  }).catch(function(){btn.classList.add('bad');btn.textContent='Fail';}).then(function(){
@@ -44,7 +46,10 @@ function runHome(btn){
  });
 }
 var homeEl=$('home');
-if(homeEl)homeEl.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-script]');if(b)runHome(b);});
+if(homeEl)homeEl.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-script],button[data-do]');if(b)runHome(b);});
+var ho=$('homeopen'),hx=$('homex');
+if(ho)ho.onclick=function(){homeEl.hidden=false;syncHome();};
+if(hx)hx.onclick=function(){homeEl.hidden=true;};
 var homePair=$('homepair');
 if(homePair)homePair.onclick=function(){pairShow(true);};
 syncHome();
