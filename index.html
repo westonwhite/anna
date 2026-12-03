@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:
 body{background:radial-gradient(900px 400px at 85% -10%,rgba(180,124,255,.16),transparent 60%),var(--bg)}
 button{font-family:inherit}
 svg.i{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.app{display:flex;flex-direction:column;gap:8px;padding:8px;height:100vh;overflow-y:auto}
+.app{display:flex;flex-direction:column;gap:0;padding:0;height:100vh;overflow-y:auto}.hubpage{flex:0 0 auto;box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;gap:8px;padding:8px;overflow-x:hidden;overflow-y:auto}
 #nbar{flex:none;display:flex;align-items:stretch;height:36px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--p)}
 #nbar .nlbl{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);background:var(--p2);border-right:1px solid var(--line);white-space:nowrap}
 #nbar .nlbl b{color:var(--bad);letter-spacing:0;font-size:12px}
@@ -171,7 +171,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 .cmpin .cmlbl{font-size:12.5px;font-weight:800;color:#fff;background:rgba(17,13,28,.88);border:1px solid currentColor;border-radius:999px;padding:2px 8px}
 .cmpin.a{color:var(--acc)}.cmpin.a i{background:var(--acc)}.cmpin.w{color:#6fb6ff}.cmpin.w i{background:#6fb6ff}.cmpin.b{color:var(--acc2)}.cmpin.b i{background:linear-gradient(90deg,var(--acc) 50%,#6fb6ff 50%)}
 @media (max-height:700px){#time{font-size:34px}.big b{font-size:46px}header{padding:6px 14px}.cb{padding:10px 12px}}
-@media (max-width:1100px),(max-height:700px){.app{gap:6px;padding:6px}main,.col{gap:6px}.ch{padding:6px 12px;font-size:11px;letter-spacing:2px}.cb{padding:8px 11px}
+@media (max-width:1100px),(max-height:700px){.hubpage{gap:6px;padding:6px}#ytpage{margin:0 6px 6px}main,.col{gap:6px}.ch{padding:6px 12px;font-size:11px;letter-spacing:2px}.cb{padding:8px 11px}
  .btn{min-height:42px;padding:0 14px;font-size:15px;border-radius:10px}.btns{gap:8px;margin-top:8px}.sub{font-size:14px;margin-top:4px}.big b{font-size:42px}.kv{margin-top:8px;gap:6px}
  .tabs button{height:32px}.ev{padding:4px 3px}.ev .et{font-size:14px}.ac .cb{gap:6px;padding:8px 10px}.acnext b{font-size:30px}.acnow,.acq{font-size:13px}#time{font-size:32px}#wx .t{font-size:28px}.brand{font-size:21px}}
 @media (min-width:1600px) and (min-height:1000px){#sitesgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.stile{min-height:128px}.stile .sn{font-size:24px}}
@@ -289,6 +289,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.95fr) minm
 @media (max-width:520px){
   html,body{height:auto;min-height:100%}
   .app{height:auto;min-height:100vh;overflow:visible}
+  .hubpage{height:auto;overflow:visible}
+  #ytpage{height:auto;min-height:90vh;margin:8px}
   main{display:flex;flex-direction:column;height:auto}
   #carsmap,.c3 .cm{height:280px;min-height:280px;flex:none}
 }
@@ -351,10 +353,10 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
 #c1 #famcalOpen.calbtn svg.i{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;color:var(--acc)}
 @media (max-height:700px){#gbar .gbtn,#c1 #famcalOpen.calbtn{min-height:64px;font-size:20px}#gbar .gv{font-size:22px}}
 
-/* YouTube lives on a second, scroll-down page. The first screen stays the hub.
-   Inner tiles are filled only when the section is near view (slow MCU2 browser). */
-.ytcue{flex:none;margin:0;padding:2px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
-#ytpage{flex:none;min-height:calc(100vh - 16px);display:flex;flex-direction:column}
+/* YouTube is a second page after .hubpage so it cannot shrink the first-screen cards.
+   The first-screen entry is a normal header button (no fixed/absolute overlay). */
+#ytjump{flex:none;position:static}
+#ytpage{flex:0 0 auto;position:static;box-sizing:border-box;width:auto;height:100%;min-height:100%;margin:0 8px 8px;display:flex;flex-direction:column}
 #ytpage .ytbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(255,0,0,.18),var(--p) 55%)}
 #ytpage h2{margin:0;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800}
 #ytpage .ytmark{width:36px;height:26px;border-radius:8px;background:#f00;display:inline-flex;align-items:center;justify-content:center;flex:none}
@@ -373,6 +375,7 @@ a.yttile .ys{font-size:13px;color:var(--mut);font-weight:600}
 </head>
 <body>
 <div class="app">
+  <div class="hubpage">
   <div id="nbar"><span class="nlbl"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg>Health · Bay <b id="nred"></b></span><div class="nvp"><div class="ntrack" id="ntrack"><span class="ni"><span class="ns">news</span>Loading headlines…</span></div></div></div>
   <header>
     <div class="brand"><i></i><div>Anna<small>Caroline's whip</small></div></div>
@@ -380,6 +383,7 @@ a.yttile .ys{font-size:13px;color:var(--mut);font-weight:600}
     <button type="button" class="hbtn" id="homeopen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="6" rx="3"/><circle cx="16" cy="7" r="2.2" fill="currentColor" stroke="none"/><rect x="2" y="14" width="20" height="6" rx="3"/><circle cx="8" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg>Controls</button>
     <button type="button" class="hbtn" id="carsbtn">Where are the cars</button>
     <button type="button" class="hbtn" id="sitesopen">Sites</button>
+    <a class="hbtn" id="ytjump" href="#ytpage">YouTube</a>
     <span id="askslot"></span>
     <div class="clock"><div id="time">--:--</div><div id="date"></div></div>
     <div id="wx"><div class="t">--°</div><div class="c">Tarpon Springs</div></div>
@@ -472,7 +476,7 @@ a.yttile .ys{font-size:13px;color:var(--mut);font-weight:600}
       <div class="acfeed" id="acfeed"><div class="muted">Fan posts loading…</div></div></div></section>
     </div>
   </main>
-  <p class="ytcue">Scroll down for YouTube</p>
+  </div>
   <section class="card ytpage" id="ytpage" aria-label="YouTube">
     <div class="ytbar">
       <h2><span class="ytmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6.5v11l10-5.5z"/></svg></span>YouTube</h2>
@@ -604,6 +608,12 @@ a.yttile .ys{font-size:13px;color:var(--mut);font-weight:600}
 
   var full=document.getElementById('ytfull');
   if(full) full.addEventListener('click',function(e){ openYt(e,full.href||YT); },false);
+  var jump=document.getElementById('ytjump');
+  if(jump) jump.addEventListener('click',function(e){
+    if(e && e.preventDefault) e.preventDefault();
+    fill();
+    try{page.scrollIntoView(true);}catch(err){}
+  },false);
   slot.addEventListener('click',function(e){
     var a=e.target;
     while(a && a!==slot && !(a.tagName==='A' && a.href)) a=a.parentNode;
