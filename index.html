@@ -350,6 +350,25 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
 #c1 #famcalOpen.calbtn[hidden]{display:none!important}
 #c1 #famcalOpen.calbtn svg.i{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;color:var(--acc)}
 @media (max-height:700px){#gbar .gbtn,#c1 #famcalOpen.calbtn{min-height:64px;font-size:20px}#gbar .gv{font-size:22px}}
+
+/* YouTube lives on a second, scroll-down page. The first screen stays the hub.
+   Inner tiles are filled only when the section is near view (slow MCU2 browser). */
+.ytcue{flex:none;margin:0;padding:2px 0 0;text-align:center;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+#ytpage{flex:none;min-height:calc(100vh - 16px);display:flex;flex-direction:column}
+#ytpage .ytbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(255,0,0,.18),var(--p) 55%)}
+#ytpage h2{margin:0;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800}
+#ytpage .ytmark{width:36px;height:26px;border-radius:8px;background:#f00;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#ytpage .ytmark svg{width:14px;height:14px;fill:#fff;stroke:none}
+a.ytfull{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:12px;background:#e00;color:#fff;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;touch-action:manipulation}
+a.ytfull:hover,a.ytfull:focus{background:#f22}
+#ytslot{flex:1;min-height:0;padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px}
+.ytgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;align-content:start}
+a.yttile{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:96px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--p2);color:var(--fg);text-decoration:none;font-weight:800;touch-action:manipulation}
+a.yttile .yn{font-size:22px}
+a.yttile .ys{font-size:13px;color:var(--mut);font-weight:600}
+.ytnote{margin:0;font-size:14px;line-height:1.4;color:var(--mut);max-width:42em}
+.ytwait{margin:auto;color:var(--mut);font-weight:700}
+@media (max-width:700px){#ytpage .ytbar{flex-wrap:wrap}a.ytfull{width:100%}}
 </style>
 </head>
 <body>
@@ -453,6 +472,14 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
       <div class="acfeed" id="acfeed"><div class="muted">Fan posts loading…</div></div></div></section>
     </div>
   </main>
+  <p class="ytcue">Scroll down for YouTube</p>
+  <section class="card ytpage" id="ytpage" aria-label="YouTube">
+    <div class="ytbar">
+      <h2><span class="ytmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6.5v11l10-5.5z"/></svg></span>YouTube</h2>
+      <a class="ytfull" id="ytfull" href="https://www.youtube.com/" target="_blank" rel="noopener">Open full YouTube</a>
+    </div>
+    <div id="ytslot"><div class="ytwait">YouTube loads when you scroll here</div></div>
+  </section>
 </div>
 
 <div id="rdr" hidden><div class="rbox" id="rbox">
@@ -511,6 +538,78 @@ header #askOpen{position:static;height:46px;padding:0 16px;border-radius:12px;bo
 <script>window.FAMCAL={worker:function(){return WORKER},key:function(){return key()},cls:'calbtn',mount:function(b){var c=document.getElementById('c1');if(c)c.insertBefore(b,c.firstChild);}};</script>
 <script src="famcal.js?v=20261202f"></script>
 <script src="nav.js?v=20261125c"></script>
-<script src="sites.js?v=20261202a"></script>
+<script src="sites.js?v=20261203a"></script>
+<script>
+/* YouTube second page: no cookies or tokens here. Opening youtube.com uses
+   whatever sign-in is already in this car browser. The homepage cannot be
+   framed (X-Frame-Options), so tiles and the full-site button open YouTube
+   itself. Inner tiles are created only when this section is near view. */
+(function(){
+  var YT='https://www.youtube.com/';
+  var page=document.getElementById('ytpage');
+  var slot=document.getElementById('ytslot');
+  if(!page||!slot)return;
+  var filled=false;
+
+  function openYt(e,url){
+    url=url||YT;
+    try{
+      var w=window.open(url,'_blank');
+      if(w){if(e)e.preventDefault();return true;}
+    }catch(err){}
+    try{(window.top||window).location.href=url;if(e)e.preventDefault();return true;}catch(err2){}
+    return false;
+  }
+
+  function fill(){
+    if(filled)return;
+    filled=true;
+    var links=[
+      {n:'Home',s:'YouTube home',h:YT},
+      {n:'Subscriptions',s:'Your channels',h:YT+'feed/subscriptions'},
+      {n:'History',s:'Watch history',h:YT+'feed/history'},
+      {n:'Watch later',s:'Your list',h:YT+'playlist?list=WL'},
+      {n:'YouTube Music',s:'Library',h:'https://music.youtube.com/'}
+    ];
+    var html='<div class="ytgrid">';
+    for(var i=0;i<links.length;i++){
+      var L=links[i];
+      html+='<a class="yttile" href="'+L.h+'" target="_blank" rel="noopener"><span class="yn">'+L.n+'</span><span class="ys">'+L.s+'</span></a>';
+    }
+    html+='</div><p class="ytnote">Opens YouTube in this car browser, using the account already signed in here. If you are not signed in yet, tap Open full YouTube and sign in once.</p>';
+    slot.innerHTML=html;
+  }
+
+  function near(){
+    var r=page.getBoundingClientRect();
+    var vh=window.innerHeight||document.documentElement.clientHeight||0;
+    return r.top<vh+80 && r.bottom>-80;
+  }
+  function maybe(){ if(near()) fill(); }
+
+  if(typeof IntersectionObserver==='function'){
+    var io=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){fill();try{io.disconnect();}catch(e){}break;}
+      }
+    },{root:null,rootMargin:'80px',threshold:0.01});
+    io.observe(page);
+  }
+  var app=document.querySelector('.app');
+  function onScroll(){ maybe(); }
+  if(app) app.addEventListener('scroll',onScroll,false);
+  addEventListener('scroll',onScroll,false);
+  addEventListener('resize',onScroll,false);
+  maybe();
+
+  var full=document.getElementById('ytfull');
+  if(full) full.addEventListener('click',function(e){ openYt(e,full.href||YT); },false);
+  slot.addEventListener('click',function(e){
+    var a=e.target;
+    while(a && a!==slot && !(a.tagName==='A' && a.href)) a=a.parentNode;
+    if(a && a.href) openYt(e,a.href);
+  },false);
+})();
+</script>
 </body>
 </html>

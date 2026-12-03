@@ -27,6 +27,7 @@
     {g:'News', n:'AP', s:'Associated Press', h:'https://apnews.com/'},
     {g:'News', n:'CNBC', s:'Markets', h:'https://www.cnbc.com/markets/'},
     {g:'More', n:'Grok', s:'grok.com', h:'https://grok.com/'},
+    {g:'More', n:'YouTube', s:'Full YouTube site', h:'https://www.youtube.com/'},
     {g:'More', n:'YouTube Music', s:'Library', h:'https://music.youtube.com/'},
     {g:'More', n:'Whole Mars', s:'YouTube channel', h:'https://www.youtube.com/@WholeMars'},
     {g:'More', n:'Whole Mars House', s:'YT Music search', h:'https://music.youtube.com/search?q=whole+mars+catalog+house+music'}
@@ -77,7 +78,8 @@
       {n:'Video', h:'https://is.gd/westv'},
       {n:'X', h:CD+'x.html'},
       {n:'Fleet HQ', h:'https://westonwhite.github.io/smith-fleet-hq/'},
-      {n:'Brief', h:'https://westonwhite.github.io/flight-brief/'}
+      {n:'Brief', h:'https://westonwhite.github.io/flight-brief/'},
+      {n:'YouTube', h:'https://www.youtube.com/'}
     ];
     bar.innerHTML = quick.map(function (L) {
       return '<a class="hbtn" href="'+L.h+'">'+L.n+'</a>';
