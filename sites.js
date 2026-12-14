@@ -17,6 +17,7 @@
     {g:'Aviation', n:'METARs', s:'KCLW · KPIE · KTPA', h:'https://aviationweather.gov/data/metar/?ids=KCLW,KPIE,KTPA&hours=0&decoded=yes'},
     {g:'Aviation', n:'GFA', s:'Graphical forecasts', h:'https://aviationweather.gov/gfa/'},
     {g:'Aviation', n:'Fall trip', s:'Comanche fall 2026', h:'https://westonwhite.github.io/smiths-comanche-fall-trip-2026/'},
+    {g:'Weather', n:'Klystron 9 Radar', s:'Bay News 9 · Tampa Bay', h:'https://baynews9.com/fl/tampa/weather/radar'},
     {g:'Weather', n:'Windy Radar', s:'Tampa Bay', h:'https://www.windy.com/-Weather-radar-radar?radar,27.95,-82.6,9'},
     {g:'Weather', n:'NWS Radar', s:'KTBW Tampa Bay', h:'https://radar.weather.gov/station/KTBW/standard'},
     {g:'Road', n:'Traffic Home', s:'Clearwater → Tarpon', h:'https://www.google.com/maps/dir/Clearwater,+FL/Tarpon+Springs,+FL/data=!5m1!1e1'},
