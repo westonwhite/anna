@@ -34,7 +34,7 @@ function tick(){var d=new Date();$('time').textContent=hm(d).replace(/\s?[AP]M$/
 
 var WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
 function wx(){
- /* Weather for Tarpon Springs + East Lake (Open-Meteo, no key).
+ /* Weather for Tarpon Springs (Open-Meteo, no key). East Lake removed 2026-12-16 (Anna does not need it).
     Weston's rule: a day's low is the night that FOLLOWS it, so "Tonight low" is the
     lowest hour between this evening and tomorrow's sunrise, never this morning's low. */
  var url='https://api.open-meteo.com/v1/forecast?latitude=28.146,28.1133&longitude=-82.757,-82.6937&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,sunrise,sunset&past_days=1&forecast_days=3&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
@@ -50,7 +50,6 @@ function wx(){
   var hi = beforeDawn ? null : d.temperature_2m_max[di];
   var k=Math.max(0,idx(nowS)), rain=Math.max.apply(null,(H.precipitation_probability||[]).slice(k,k+3).concat([0]));
   var hl=(hi!=null?'<b>High '+Math.round(hi)+'°</b>':'')+(low!=null?'<b>'+(beforeDawn?'Low this morning ':'Tonight low ')+Math.round(low)+'°</b>':'');
-  var el = E.current ? ' · East Lake '+Math.round(E.current.temperature_2m)+'°' : '';
-  $('wx').innerHTML='<div class="t">'+Math.round(c.temperature_2m)+'°</div><div class="c">'+(WMO[c.weather_code]||'—')+' · wind '+Math.round(c.wind_speed_10m)+' mph<br>'+(rain>=30?'Rain '+rain+'% next 3h':'Dry next 3h')+' · Tarpon Springs'+el+'</div>'
+  $('wx').innerHTML='<div class="t">'+Math.round(c.temperature_2m)+'°</div><div class="c">'+(WMO[c.weather_code]||'—')+' · wind '+Math.round(c.wind_speed_10m)+' mph<br>'+(rain>=30?'Rain '+rain+'% next 3h':'Dry next 3h')+' · Tarpon Springs'+'</div>'
    +'<div class="hl">'+hl+'</div>';
  }).catch(function(){});}
