@@ -33,7 +33,24 @@ function tick(){var d=new Date();$('time').textContent=hm(d).replace(/\s?[AP]M$/
  $('date').innerHTML=d.toLocaleDateString('en-US',{weekday:'long'})+'<br>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+(d.getHours()<12?'AM':'PM');}
 
 var WMO={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
-function wx(){fetch('https://api.open-meteo.com/v1/forecast?latitude=28.146&longitude=-82.757&current=temperature_2m,weather_code,wind_speed_10m&hourly=precipitation_probability&forecast_hours=3&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York')
- .then(function(r){return r.json();}).then(function(j){var c=j.current,rain=Math.max.apply(null,(j.hourly&&j.hourly.precipitation_probability)||[0]);
-  $('wx').innerHTML='<div class="t">'+Math.round(c.temperature_2m)+'°</div><div class="c">'+(WMO[c.weather_code]||'—')+' · wind '+Math.round(c.wind_speed_10m)+' mph<br>'+(rain>=30?'Rain '+rain+'% next 3h':'Dry next 3h')+' · Tarpon Springs</div>';})
- .catch(function(){});}
+function wx(){
+ /* Weather for Tarpon Springs + East Lake (Open-Meteo, no key).
+    Weston's rule: a day's low is the night that FOLLOWS it, so "Tonight low" is the
+    lowest hour between this evening and tomorrow's sunrise, never this morning's low. */
+ var url='https://api.open-meteo.com/v1/forecast?latitude=28.146,28.1133&longitude=-82.757,-82.6937&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=temperature_2m_max,sunrise,sunset&past_days=1&forecast_days=3&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
+ fetch(url).then(function(r){return r.json();}).then(function(j){
+  var L=Array.isArray(j)?j:[j], T=L[0], E=L[1]||L[0], c=T.current, d=T.daily, H=T.hourly;
+  var nowS=c.time, today=nowS.slice(0,10), di=d.time.indexOf(today); if(di<1)di=1;
+  function idx(t){return H.time.indexOf(t.slice(0,13)+':00');}
+  var beforeDawn = nowS < d.sunrise[di];
+  /* Before dawn the night in progress runs from last evening to this morning's sunrise; otherwise tonight to tomorrow's sunrise. */
+  var nStart = beforeDawn ? d.sunset[di-1] : d.sunset[di], nEnd = beforeDawn ? d.sunrise[di] : d.sunrise[di+1];
+  var a=idx(nStart), b=idx(nEnd), low=null;
+  if(a>=0&&b>a){low=Math.min.apply(null,H.temperature_2m.slice(a,b+1));}
+  var hi = beforeDawn ? null : d.temperature_2m_max[di];
+  var k=Math.max(0,idx(nowS)), rain=Math.max.apply(null,(H.precipitation_probability||[]).slice(k,k+3).concat([0]));
+  var hl=(hi!=null?'<b>High '+Math.round(hi)+'°</b>':'')+(low!=null?'<b>'+(beforeDawn?'Low this morning ':'Tonight low ')+Math.round(low)+'°</b>':'');
+  var el = E.current ? ' · East Lake '+Math.round(E.current.temperature_2m)+'°' : '';
+  $('wx').innerHTML='<div class="t">'+Math.round(c.temperature_2m)+'°</div><div class="c">'+(WMO[c.weather_code]||'—')+' · wind '+Math.round(c.wind_speed_10m)+' mph<br>'+(rain>=30?'Rain '+rain+'% next 3h':'Dry next 3h')+' · Tarpon Springs'+el+'</div>'
+   +'<div class="hl">'+hl+'</div>';
+ }).catch(function(){});}

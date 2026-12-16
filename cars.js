@@ -126,7 +126,7 @@ function cmApply(j,opt){CM.last=j;var cs=(j.cars||[]).filter(function(c){return 
   Object.keys(CM.mk).forEach(function(k){if(!seen[k]){CM.map.removeLayer(CM.mk[k]);delete CM.mk[k];}});
   cmMsg('');cmFit();cmTiles(cs);$('cmsrc').textContent=cmSrc(j,{live:opt&&opt.live,cached:opt&&opt.cached,err:opt&&opt.err,partial:cs.length<2});});}
 function cars(){cmPlace();if(!cmInit()){$('cmsrc').textContent='';cmMsg('Map unavailable right now.');return;}
- if(!key()){cmClear();cmFit();cmTiles([]);$('cmsrc').textContent='';cmMsg('<b>Ask Weston for a 6-digit code to see both cars</b><span class="sub" style="display:block;max-width:22em">You only enter it once on this screen. It is not an API key.</span>'+PAIR_BTN);return;}
+ if(!key()){cmClear();cmFit();cmTiles([]);$('cmsrc').textContent='';cmMsg('<b>Ask Weston for the 4-digit PIN to see both cars</b><span class="sub" style="display:block;max-width:22em">You only enter it once on this screen. It is not an API key.</span>'+PAIR_BTN);return;}
  api('/fleet').then(function(j){cmSave(j);CM.live=true;return cmApply(j,{live:true});})
  .catch(function(e){if(!key()){cars();return;}
   var cached=CM.last||cmLoad();

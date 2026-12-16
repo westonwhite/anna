@@ -23,7 +23,7 @@ function evHtml(e){var k=TODO.indexOf(e);
 function emptyHtml(tag){if(tag==='Ideas')return '<div class="muted" style="padding:10px 4px">No saved ideas right now.</div>';return '<div class="muted" style="padding:10px 4px">'+(TODO.length?'Nothing coming up in this group right now.':'Loading events…')+'</div>';}
 function tabsOn(id,tag){var bt=$(id).getElementsByTagName('button'),i;for(i=0;i<bt.length;i++)bt[i].className=bt[i].getAttribute('data-k')===tag?'on':'';}
 function todoRender(){var list=todoList(),el=$('todolist');tabsOn('todotabs',TODO_TAG);ideasChip();
- var rh=parseFloat(getComputedStyle(el).getPropertyValue('--evh'))||60,per=Math.max(1,Math.floor((el.clientHeight+1)/rh)),pages=Math.max(1,Math.ceil(list.length/per));
+ var rh=parseFloat(getComputedStyle(el).getPropertyValue('--evh'))||60,phone=innerWidth<=520,per=phone?8:Math.max(1,Math.floor((el.clientHeight+1)/rh)),pages=Math.max(1,Math.ceil(list.length/per));
  if(TP>=pages)TP=pages-1;if(TP<0)TP=0;
  el.innerHTML=list.length?list.slice(TP*per,TP*per+per).map(evHtml).join(''):emptyHtml(TODO_TAG);
  $('tup').disabled=TP<=0;$('tdn').disabled=TP>=pages-1;$('tpn').textContent=list.length?(TP+1)+'/'+pages:'';
