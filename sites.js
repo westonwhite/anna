@@ -12,6 +12,7 @@
     {g:'Hub', n:'X', s:'Recent posts', h:CD+'x.html'},
     {g:'Hub', n:'Deal finds', s:'Deal Hunter · newest first', h:CD+'deals.html'},
     {g:'Hub', n:'Fleet HQ', s:'Smith Robotaxi HQ', h:'https://westonwhite.github.io/smith-fleet-hq/'},
+    {g:'Hub', n:'Hub UI Simulator', s:'Now vs Proposed display preview', h:'https://westonwhite.github.io/hub-ui-simulator/'},
     {g:'Aviation', n:'Flight Brief', s:'VFR briefing', h:'https://westonwhite.github.io/flight-brief/'},
     {g:'Aviation', n:'SkyVector', s:'Sectional charts', h:'https://skyvector.com/?chart=301'},
     {g:'Aviation', n:'METARs', s:'KCLW · KPIE · KTPA', h:'https://aviationweather.gov/data/metar/?ids=KCLW,KPIE,KTPA&hours=0&decoded=yes'},
